@@ -1,50 +1,51 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Version change: N/A → 0.1.0
+Modified principles: added 5 new principles
+Added sections: Additional Constraints, Development Workflow
+Removed sections: none
+Templates reviewed: .specify/templates/plan-template.md ✅ aligned, .specify/templates/spec-template.md ✅ aligned, .specify/templates/tasks-template.md ✅ aligned
+Follow-up TODOs: none
+-->
+
+# Website Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Minimal Complexity
+Build and ship only what is needed to solve the current website problem.
+Prefer simple, clear implementations over speculative architecture.
+Avoid premature generalization, hidden abstractions, and unnecessary toolchain complexity.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. User-Focused Value
+Every change MUST deliver observable value to visitors, site maintainers, or business goals.
+Work is prioritized by clear user outcomes, accessibility, performance, or maintainability.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Incremental Quality
+Change through small, reviewed increments with validation at each step.
+Every implementation MUST include tests, checks, or explicit verification before merging.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Observable and Maintainable
+The website MUST remain easy to understand, debug, and operate.
+Ship accessible content, clear documentation, and diagnostics that support fast investigation.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Explicit Governance
+Decisions MUST be documented, versioned, and reviewed against this constitution.
+Exceptions require written justification and approval in the corresponding PR.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## Additional Constraints
+Website work MUST favor standard web platform capabilities and dependency hygiene.
+Performance and accessibility MUST be considered for every delivery.
+Avoid experimental or heavyweight tools unless they are clearly justified and smaller alternatives were rejected.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
-
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
-
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+## Development Workflow
+Pull requests MUST include a short summary, the rationale for the change, and the validation performed.
+Reviewers MUST verify alignment with the constitution, including simplicity, value, quality, and observability.
+Document any cross-cutting changes, update related files, and preserve traceability from issue to implementation.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
+This constitution is the source of truth for website development decisions.
+Amendments require an explicit update to this file, review by maintainers, and a version bump.
+Each PR or task SHOULD reference the relevant principle(s) and explain any exception.
+Maintain compliance by verifying constitution alignment during planning, review, and implementation.
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
-
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 0.1.0 | **Ratified**: 2026-05-15 | **Last Amended**: 2026-05-15
