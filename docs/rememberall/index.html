@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#16130F">
+    <title>RememberAll - a notes app that stays on your phone</title>
+    <meta name="description" content="RememberAll is an Android notes app. Short notes on cards, sorted into categories, stored on your phone. No account and no cloud.">
+    <link rel="canonical" href="https://huexcel.com/rememberall/">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="titlebar">
+        <h1>RememberAll</h1>
+        <details class="menu">
+            <summary>Menu</summary>
+            <nav>
+                <a href="#example">See an example</a>
+                <a href="#cards">What it does</a>
+                <a href="#private">Your notes stay with you</a>
+                <a href="#computer">Use it on a computer</a>
+                <a href="#price">Price</a>
+            </nav>
+        </details>
+    </header>
+
+    <div class="screen">
+        <section class="intro">
+            <img src="icon.svg" alt="" width="112" height="112">
+            <p class="lead">Short notes on cards, sorted into categories, kept on your phone.</p>
+            <p>For the paint color, the furnace filter size, and everything else you look up twice a year.</p>
+            <a class="wide" href="mailto:Paul@HuExcel.com?subject=Tell%20me%20when%20RememberAll%20is%20out">Email me when it's out</a>
+            <p class="small">Coming to Google Play for Android</p>
+        </section>
+
+        <main>
+            <section id="example">
+                <h2>House</h2>
+                <details class="card" open>
+                    <summary>Furnace filter</summary>
+                    <p>16 x 25 x 1. Arrow points toward the furnace. Change it every 3 months.</p>
+                </details>
+                <details class="card">
+                    <summary>Living room paint</summary>
+                    <p>Warm white, eggshell finish. Half a can left on the garage shelf.</p>
+                </details>
+                <details class="card">
+                    <summary>Water shutoff</summary>
+                    <p>Basement, left of the water heater. Quarter turn clockwise.</p>
+                </details>
+                <p class="small">An example category. Tap a card to open it, just like in the app.</p>
+            </section>
+
+            <section id="cards">
+                <h2>What it does</h2>
+                <details class="card" open>
+                    <summary>Keeps notes short</summary>
+                    <p>Each card has a title and up to 900 characters of text.</p>
+                </details>
+                <details class="card">
+                    <summary>Pins what you use most</summary>
+                    <p>Pin a card or a whole category and it stays at the top of the list.</p>
+                </details>
+                <details class="card">
+                    <summary>Copies text in one tap</summary>
+                    <p>Open a card, tap copy, and paste it into a message or a form.</p>
+                </details>
+                <details class="card">
+                    <summary>Moves cards around</summary>
+                    <p>Copy or move cards to another category, or duplicate a category with all its cards.</p>
+                </details>
+                <details class="card">
+                    <summary>Handles several at once</summary>
+                    <p>Press and hold to select a group, then pin, copy, move or delete them together.</p>
+                </details>
+                <details class="card">
+                    <summary>Cleans up messy text</summary>
+                    <p>Trim spaces, remove empty lines, or change the case without retyping.</p>
+                </details>
+            </section>
+
+            <section id="private">
+                <h2>Your notes stay with you</h2>
+                <details class="card" open>
+                    <summary>No account, no cloud, no sync</summary>
+                    <p>RememberAll saves your notes on your phone. There is nothing to sign up for.</p>
+                </details>
+                <details class="card">
+                    <summary>If you lose your phone</summary>
+                    <p>There is no online copy. The full version can back up your notes to a Zip, JSON or SQLite file that you keep wherever you like.</p>
+                </details>
+            </section>
+
+            <section id="computer">
+                <h2>Use it on a computer</h2>
+                <details class="card" open>
+                    <summary>Type with a real keyboard</summary>
+                    <p>With the full version, you can open and edit your notes in a web browser on a computer on the same Wi-Fi.</p>
+                </details>
+                <details class="card">
+                    <summary>How it connects</summary>
+                    <p>Your phone serves the page itself, so nothing goes through a website. Enter the 6-digit code from your phone to start, and tap Stop Server when you're done.</p>
+                </details>
+            </section>
+
+            <section id="price">
+                <h2>Price</h2>
+                <div class="plan">
+                    <h3>Free</h3>
+                    <p>5 categories, with 50 cards in each.</p>
+                </div>
+                <div class="plan">
+                    <h3>Full version <span>$9.99, one time</span></h3>
+                    <p>No limit on categories or cards, plus backup and use on a computer.</p>
+                </div>
+            </section>
+
+            <footer class="small">
+                RememberAll is made by <a href="../">Help You Excel</a>.
+                Questions? <a href="mailto:Paul@HuExcel.com?subject=RememberAll">Paul@HuExcel.com</a>
+            </footer>
+        </main>
+    </div>
+
+    <script>
+        // Close the menu after a choice, a tap elsewhere, or Escape, as the app does.
+        const menu = document.querySelector('.menu');
+        document.addEventListener('click', e => {
+            if (!menu.contains(e.target) || e.target.closest('nav a')) menu.open = false;
+        });
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape' && menu.open) { menu.open = false; menu.firstElementChild.focus(); }
+        });
+    </script>
+</body>
+</html>

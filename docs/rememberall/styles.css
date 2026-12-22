@@ -1,0 +1,73 @@
+/*
+    RememberAll landing page. Phone first; the only wide-screen rules are at the end.
+    Colors, text sizes, spacing and corners match the app (android/app/style.css in the RememberAll project).
+*/
+:root {
+    --ground: #16130F;
+    --sand: #E4C29A;
+    --copper: #C4623A;
+    --slate: #3E5C6B;
+    --light: #F3DCC0;
+    --radius: 12px;
+    --gap: 10px;
+    --pad: 16px;
+}
+
+* { box-sizing: border-box; margin: 0; }
+html { scroll-padding-top: 84px; -webkit-text-size-adjust: 100%; }
+
+body {
+    background: var(--ground);
+    color: var(--light);
+    font: 400 1.125rem/1.45 Roboto, system-ui, "Segoe UI", sans-serif;
+    -webkit-tap-highlight-color: transparent;
+}
+
+a { color: var(--sand); text-underline-offset: 3px; }
+summary { cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+:focus-visible { outline: 3px solid var(--copper); outline-offset: 2px; }
+.small { font-size: 1rem; }
+
+/* Title bar: the app's title panel and Menu button */
+.titlebar { position: sticky; top: 0; z-index: 1; display: flex; gap: 8px; padding: var(--pad) var(--pad) var(--gap); background: var(--ground); }
+h1 { flex: 1; padding: 11px var(--pad); border-radius: var(--radius); background: var(--sand); color: var(--ground); font-size: 1.375rem; line-height: 30px; font-weight: 500; }
+.menu { position: relative; }
+.menu summary { padding: 0 var(--pad); border-radius: var(--radius); background: var(--slate); line-height: 52px; }
+.menu nav { position: absolute; right: 0; top: 60px; width: max-content; padding: 8px 0; border: 1px solid var(--slate); border-radius: var(--radius); background: var(--ground); }
+.menu a { display: block; padding: 12px 20px; color: var(--light); text-decoration: none; }
+.menu a:hover { background: var(--slate); }
+
+.screen { padding: 0 var(--pad) 32px; }
+
+/* Introduction */
+.intro { padding: 12px 0 36px; }
+.intro img { display: block; margin: 0 0 8px -12px; }
+.lead { margin-bottom: 12px; font-size: 1.75rem; line-height: 1.25; text-wrap: balance; }
+.wide { display: block; margin: 24px 0 12px; padding: 14px 24px; border-radius: var(--radius); background: var(--copper); color: var(--ground); font-weight: 500; text-align: center; text-decoration: none; }
+.wide:hover { background: var(--sand); }
+.intro .small { text-align: center; }
+
+/* A category and its cards */
+main section { display: flex; flex-direction: column; gap: var(--gap); margin-bottom: 36px; }
+h2 { padding: 12px var(--pad); border-radius: var(--radius); background: var(--sand); color: var(--ground); font-size: 1.375rem; line-height: 1.3; font-weight: 500; }
+.card { border-radius: var(--radius); background: var(--light); color: var(--ground); overflow: hidden; }
+.card summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; padding: 12px var(--pad); font-size: 1.375rem; line-height: 1.3; }
+.card summary::after { content: ""; flex: none; width: 9px; height: 9px; margin: -4px 5px 0 0; border: solid var(--ground); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.card[open] summary::after { margin-top: 5px; transform: rotate(225deg); }
+.card summary:focus-visible { outline-offset: -3px; border-radius: var(--radius); }
+.card p { padding: 12px var(--pad) 14px; background: var(--sand); font-size: 1.25rem; }
+
+/* Price */
+.plan { padding: 14px var(--pad); border-radius: var(--radius); background: var(--slate); }
+.plan h3 { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 16px; margin-bottom: 4px; font-size: 1.375rem; font-weight: 500; }
+
+/* Wide screens: introduction stays on the left, the cards scroll on the right */
+@media (min-width: 900px) {
+    .titlebar { padding-inline: max(var(--pad), calc(50% - 524px)); }
+    .screen { max-width: 1080px; margin: 0 auto; }
+    .screen { display: grid; grid-template-columns: 5fr 7fr; gap: 56px; align-items: start; }
+    .intro { position: sticky; top: 84px; }
+    .lead { font-size: 2.25rem; }
+    main { padding-top: 12px; }
+}
