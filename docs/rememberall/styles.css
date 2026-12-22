@@ -14,7 +14,7 @@
 }
 
 * { box-sizing: border-box; margin: 0; }
-html { scroll-padding-top: 84px; -webkit-text-size-adjust: 100%; }
+html { scroll-padding-top: 96px; -webkit-text-size-adjust: 100%; }
 
 body {
     background: var(--ground);
@@ -27,7 +27,6 @@ a { color: var(--sand); text-underline-offset: 3px; }
 summary { cursor: pointer; list-style: none; }
 summary::-webkit-details-marker { display: none; }
 :focus-visible { outline: 3px solid var(--copper); outline-offset: 2px; }
-.small { font-size: 1rem; }
 
 /* Title bar: the app's title panel and Menu button */
 .titlebar { position: sticky; top: 0; z-index: 1; display: flex; gap: 8px; padding: var(--pad) var(--pad) var(--gap); background: var(--ground); }
@@ -38,36 +37,46 @@ h1 { flex: 1; padding: 11px var(--pad); border-radius: var(--radius); background
 .menu a { display: block; padding: 12px 20px; color: var(--light); text-decoration: none; }
 .menu a:hover { background: var(--slate); }
 
-.screen { padding: 0 var(--pad) 32px; }
+/* A statement, then the category that proves it */
+main { padding: 0 var(--pad); }
+section { margin-bottom: 56px; }
+h2 { font-size: 1.75rem; line-height: 1.25; font-weight: 400; text-wrap: balance; }
+h2 em { display: block; font-style: normal; font-weight: 500; color: var(--sand); }
+.say { margin-bottom: 20px; }
+.say img { display: block; margin: 4px 0 8px -10px; }
+.say p { margin-top: 12px; }
 
-/* Introduction */
-.intro { padding: 12px 0 36px; }
-.intro img { display: block; margin: 0 0 8px -12px; }
-.lead { margin-bottom: 12px; font-size: 1.75rem; line-height: 1.25; text-wrap: balance; }
-.wide { display: block; margin: 24px 0 12px; padding: 14px 24px; border-radius: var(--radius); background: var(--copper); color: var(--ground); font-weight: 500; text-align: center; text-decoration: none; }
-.wide:hover { background: var(--sand); }
-.intro .small { text-align: center; }
-
-/* A category and its cards */
-main section { display: flex; flex-direction: column; gap: var(--gap); margin-bottom: 36px; }
-h2 { padding: 12px var(--pad); border-radius: var(--radius); background: var(--sand); color: var(--ground); font-size: 1.375rem; line-height: 1.3; font-weight: 500; }
+/* The app's lists */
+.category { display: flex; flex-direction: column; gap: var(--gap); }
+.category > h3 { padding: 12px var(--pad); border-radius: var(--radius); background: var(--sand); color: var(--ground); font-size: 1.375rem; line-height: 1.3; font-weight: 500; }
 .card { border-radius: var(--radius); background: var(--light); color: var(--ground); overflow: hidden; }
-.card summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; padding: 12px var(--pad); font-size: 1.375rem; line-height: 1.3; }
+.card summary, .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; padding: 12px var(--pad); font-size: 1.375rem; line-height: 1.3; }
 .card summary::after { content: ""; flex: none; width: 9px; height: 9px; margin: -4px 5px 0 0; border: solid var(--ground); border-width: 0 2px 2px 0; transform: rotate(45deg); }
 .card[open] summary::after { margin-top: 5px; transform: rotate(225deg); }
 .card summary:focus-visible { outline-offset: -3px; border-radius: var(--radius); }
 .card p { padding: 12px var(--pad) 14px; background: var(--sand); font-size: 1.25rem; }
+.sand { background: var(--sand); }
+.sand p { background: var(--light); }
+b { font-weight: 500; }
+
+/* The point of it all */
+.payoff { padding: 24px 0; text-align: center; }
+.payoff h2 { font-size: 2.125rem; line-height: 1.2; }
+.wide { display: block; max-width: 420px; margin: 28px auto 12px; padding: 14px 24px; border-radius: var(--radius); background: var(--copper); color: var(--ground); font-weight: 500; text-decoration: none; }
+.wide:hover { background: var(--sand); }
 
 /* Price */
 .plan { padding: 14px var(--pad); border-radius: var(--radius); background: var(--slate); }
 .plan h3 { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 16px; margin-bottom: 4px; font-size: 1.375rem; font-weight: 500; }
 
-/* Wide screens: introduction stays on the left, the cards scroll on the right */
+footer { padding: 0 var(--pad) 32px; font-size: 1rem; }
+
+/* Wide screens: statement on the left, category on the right */
 @media (min-width: 900px) {
-    .titlebar { padding-inline: max(var(--pad), calc(50% - 524px)); }
-    .screen { max-width: 1080px; margin: 0 auto; }
-    .screen { display: grid; grid-template-columns: 5fr 7fr; gap: 56px; align-items: start; }
-    .intro { position: sticky; top: 84px; }
-    .lead { font-size: 2.25rem; }
-    main { padding-top: 12px; }
+    .titlebar, main, footer { padding-inline: max(var(--pad), calc(50% - 524px)); }
+    section { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; margin-bottom: 88px; }
+    .first { padding-top: 32px; }
+    h2 { font-size: 2.25rem; }
+    .payoff { display: block; padding: 40px 0; }
+    .payoff h2 { font-size: 3.25rem; }
 }

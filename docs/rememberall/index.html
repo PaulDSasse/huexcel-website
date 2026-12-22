@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#16130F">
-    <title>RememberAll - a notes app that stays on your phone</title>
-    <meta name="description" content="RememberAll is an Android notes app. Short notes on cards, sorted into categories, stored on your phone. No account and no cloud.">
+    <title>RememberAll - for anything you need to remember</title>
+    <meta name="description" content="It's not a recipe book, but you can use it for that. RememberAll is an Android app for anything you need to remember. Your notes stay on your phone.">
     <link rel="canonical" href="https://huexcel.com/rememberall/">
     <link rel="icon" href="icon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="styles.css">
@@ -16,7 +16,7 @@
         <details class="menu">
             <summary>Menu</summary>
             <nav>
-                <a href="#example">See an example</a>
+                <a href="#uses">What it's for</a>
                 <a href="#cards">What it does</a>
                 <a href="#private">Your notes stay with you</a>
                 <a href="#computer">Use it on a computer</a>
@@ -25,36 +25,82 @@
         </details>
     </header>
 
-    <div class="screen">
-        <section class="intro">
-            <img src="icon.svg" alt="" width="112" height="112">
-            <p class="lead">Short notes on cards, sorted into categories, kept on your phone.</p>
-            <p>For the paint color, the furnace filter size, and everything else you look up twice a year.</p>
-            <a class="wide" href="mailto:Paul@HuExcel.com?subject=Tell%20me%20when%20RememberAll%20is%20out">Email me when it's out</a>
-            <p class="small">Coming to Google Play for Android</p>
+    <main>
+        <section id="uses" class="first">
+            <div class="say">
+                <img src="icon.svg" alt="" width="96" height="96">
+                <h2>It's not a recipe book, <em>but you can use it for that.</em></h2>
+                <p>RememberAll keeps short notes on cards, sorted into categories, on your phone.</p>
+            </div>
+            <div class="category">
+                <h3>Recipes</h3>
+                <details class="card" open>
+                    <summary>Grandma's Chili</summary>
+                    <p>2 lb ground beef<br>1 onion, diced<br>2 cans kidney beans<br>1 can crushed tomatoes<br>3 tbsp chili powder<br>Simmer 2 hours. Better the next day.</p>
+                </details>
+                <div class="card row">Banana Bread</div>
+                <div class="card row">Sunday Pancakes</div>
+            </div>
         </section>
 
-        <main>
-            <section id="example">
-                <h2>House</h2>
+        <section>
+            <h2 class="say">It's not a movie collection cataloger, <em>but you can use it for that.</em></h2>
+            <div class="category">
+                <h3>Movies</h3>
                 <details class="card" open>
-                    <summary>Furnace filter</summary>
-                    <p>16 x 25 x 1. Arrow points toward the furnace. Change it every 3 months.</p>
+                    <summary>Starfall</summary>
+                    <p>Format: 4K Blu-ray<br>Shelf: living room, row 2<br>Lent to Mike in March<br>Rating: 5 of 5</p>
                 </details>
-                <details class="card">
-                    <summary>Living room paint</summary>
-                    <p>Warm white, eggshell finish. Half a can left on the garage shelf.</p>
-                </details>
-                <details class="card">
-                    <summary>Water shutoff</summary>
-                    <p>Basement, left of the water heater. Quarter turn clockwise.</p>
-                </details>
-                <p class="small">An example category. Tap a card to open it, just like in the app.</p>
-            </section>
+                <div class="card row">The Quiet Harbor</div>
+                <div class="card row">Neon Detectives</div>
+            </div>
+        </section>
 
-            <section id="cards">
-                <h2>What it does</h2>
+        <section>
+            <h2 class="say">It's not a shopping list app, <em>but you can use it for that.</em></h2>
+            <div class="category">
+                <h3>Groceries</h3>
                 <details class="card" open>
+                    <summary>This week</summary>
+                    <p>Milk<br>Eggs<br>Bread<br>Coffee<br>Apples<br>Dish soap</p>
+                </details>
+                <div class="card row">Costco run</div>
+                <div class="card row">Party supplies</div>
+            </div>
+        </section>
+
+        <section>
+            <h2 class="say">It's not a gift list, a workout log, a garden journal or a car maintenance record, <em>but you can use it for those too.</em></h2>
+            <div class="category">
+                <details class="card sand">
+                    <summary>Gift Ideas</summary>
+                    <p><b>Mom - birthday</b><br>Garden gloves, the blue ones<br>Book 4 of her mystery series</p>
+                </details>
+                <details class="card sand">
+                    <summary>Workouts</summary>
+                    <p><b>Leg day</b><br>Squats 3x10 at 135<br>Lunges 3x12<br>Calf raises 4x15</p>
+                </details>
+                <details class="card sand">
+                    <summary>Garden</summary>
+                    <p><b>Tomatoes</b><br>Planted April 12<br>Water every 2 days<br>First fruit June 30</p>
+                </details>
+                <details class="card sand">
+                    <summary>Car</summary>
+                    <p><b>Oil change</b><br>Last: 42,180 miles<br>Next: 47,000 miles<br>Synthetic 5W-30</p>
+                </details>
+            </div>
+        </section>
+
+        <section class="payoff">
+            <h2>It's not any one thing. <em>It's for anything you need to remember.</em></h2>
+            <a class="wide" href="mailto:Paul@HuExcel.com?subject=Tell%20me%20when%20RememberAll%20is%20out">Email me when it's out</a>
+            <p>Coming to Google Play for Android</p>
+        </section>
+
+        <section id="cards">
+            <h2 class="say">What it does</h2>
+            <div class="category">
+                <details class="card">
                     <summary>Keeps notes short</summary>
                     <p>Each card has a title and up to 900 characters of text.</p>
                 </details>
@@ -78,10 +124,12 @@
                     <summary>Cleans up messy text</summary>
                     <p>Trim spaces, remove empty lines, or change the case without retyping.</p>
                 </details>
-            </section>
+            </div>
+        </section>
 
-            <section id="private">
-                <h2>Your notes stay with you</h2>
+        <section id="private">
+            <h2 class="say">Your notes stay with you</h2>
+            <div class="category">
                 <details class="card" open>
                     <summary>No account, no cloud, no sync</summary>
                     <p>RememberAll saves your notes on your phone. There is nothing to sign up for.</p>
@@ -90,10 +138,12 @@
                     <summary>If you lose your phone</summary>
                     <p>There is no online copy. The full version can back up your notes to a Zip, JSON or SQLite file that you keep wherever you like.</p>
                 </details>
-            </section>
+            </div>
+        </section>
 
-            <section id="computer">
-                <h2>Use it on a computer</h2>
+        <section id="computer">
+            <h2 class="say">It's not a computer program, <em>but you can use it on one.</em></h2>
+            <div class="category">
                 <details class="card" open>
                     <summary>Type with a real keyboard</summary>
                     <p>With the full version, you can open and edit your notes in a web browser on a computer on the same Wi-Fi.</p>
@@ -102,10 +152,12 @@
                     <summary>How it connects</summary>
                     <p>Your phone serves the page itself, so nothing goes through a website. Enter the 6-digit code from your phone to start, and tap Stop Server when you're done.</p>
                 </details>
-            </section>
+            </div>
+        </section>
 
-            <section id="price">
-                <h2>Price</h2>
+        <section id="price">
+            <h2 class="say">Price</h2>
+            <div class="category">
                 <div class="plan">
                     <h3>Free</h3>
                     <p>5 categories, with 50 cards in each.</p>
@@ -114,14 +166,14 @@
                     <h3>Full version <span>$9.99, one time</span></h3>
                     <p>No limit on categories or cards, plus backup and use on a computer.</p>
                 </div>
-            </section>
+            </div>
+        </section>
+    </main>
 
-            <footer class="small">
-                RememberAll is made by <a href="../">Help You Excel</a>.
-                Questions? <a href="mailto:Paul@HuExcel.com?subject=RememberAll">Paul@HuExcel.com</a>
-            </footer>
-        </main>
-    </div>
+    <footer>
+        RememberAll is made by <a href="../">Help You Excel</a>.
+        Questions? <a href="mailto:Paul@HuExcel.com?subject=RememberAll">Paul@HuExcel.com</a>
+    </footer>
 
     <script>
         // Close the menu after a choice, a tap elsewhere, or Escape, as the app does.
