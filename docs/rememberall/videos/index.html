@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#16130F">
+    <title>RememberAll videos</title>
+    <meta name="description" content="Watch RememberAll in action. It's for anything you need to remember.">
+    <link rel="canonical" href="https://huexcel.com/rememberall/videos/">
+    <link rel="icon" href="../icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../styles.css?v=4">
+</head>
+<body>
+    <header class="titlebar">
+        <a class="pill" href="../">Back</a>
+        <h1>Videos</h1>
+    </header>
+
+    <main>
+        <!--
+            To add a video, copy one <li> block and change three things:
+            the video ID (in both the link and the thumbnail) and the title.
+            The ID is the last part of the YouTube address.
+        -->
+        <ul class="videos">
+            <li>
+                <a class="video" href="https://www.youtube.com/shorts/7ecxA6mp6GI">
+                    <img src="https://i.ytimg.com/vi/7ecxA6mp6GI/oardefault.jpg" alt="" width="1080" height="1920">
+                </a>
+                <h2>It's not any one thing</h2>
+            </li>
+        </ul>
+    </main>
+
+    <footer>
+        RememberAll is made by <a href="../../">Help You Excel</a>.
+        Questions? <a href="mailto:Paul@HuExcel.com?subject=RememberAll">Paul@HuExcel.com</a>
+    </footer>
+
+    <script>
+        // Play the video in place of its thumbnail. Nothing loads from the YouTube player until then.
+        document.querySelectorAll('.video').forEach(link => {
+            const title = link.nextElementSibling.textContent;
+            link.setAttribute('aria-label', 'Play video: ' + title);
+            link.addEventListener('click', e => {
+                if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+                e.preventDefault();
+                const player = document.createElement('iframe');
+                player.className = 'video';
+                player.src = 'https://www.youtube-nocookie.com/embed/' + link.href.split('/').pop() + '?autoplay=1&playsinline=1&rel=0';
+                player.title = title;
+                player.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
+                player.referrerPolicy = 'strict-origin-when-cross-origin';
+                link.replaceWith(player);
+                player.focus();
+            });
+        });
+    </script>
+</body>
+</html>

@@ -62,8 +62,22 @@ b { font-weight: 500; }
 /* The point of it all */
 .payoff { padding: 24px 0; text-align: center; }
 .payoff h2 { font-size: 2.125rem; line-height: 1.2; }
-.wide { display: block; max-width: 420px; margin: 28px auto 12px; padding: 14px 24px; border-radius: var(--radius); background: var(--copper); color: var(--ground); font-weight: 500; text-decoration: none; }
+.wide { display: block; max-width: 420px; margin: 28px auto 12px; padding: 14px 24px; border-radius: var(--radius); background: var(--copper); color: var(--ground); font-weight: 500; text-align: center; text-decoration: none; }
 .wide:hover { background: var(--sand); }
+
+.say .wide { max-width: none; margin: 20px 0 0; font-size: 1.25rem; }
+.play::before { content: ""; display: inline-block; margin-right: 12px; border: solid transparent; border-width: 8px 0 8px 14px; border-left-color: var(--ground); vertical-align: -1px; }
+
+/* Videos page */
+.pill { padding: 0 var(--pad); border-radius: var(--radius); background: var(--slate); color: var(--light); line-height: 52px; text-decoration: none; }
+.videos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 40px 24px; margin-bottom: 56px; padding: 12px 0 0; list-style: none; }
+.videos li { width: 100%; max-width: 360px; margin: 0 auto; }
+.videos h2 { margin-top: 12px; font-size: 1.375rem; }
+.video { position: relative; display: block; width: 100%; aspect-ratio: 9 / 16; border: 1px solid var(--slate); border-radius: var(--radius); overflow: hidden; }
+.video img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.video::before { content: ""; position: absolute; inset: 0; margin: auto; width: 76px; height: 76px; border-radius: 50%; background: var(--copper); }
+.video::after { content: ""; position: absolute; inset: 0; margin: auto; width: 0; height: 0; border: solid transparent; border-width: 15px 0 15px 26px; border-left-color: var(--ground); transform: translateX(4px); }
+.video:hover::before { background: var(--sand); }
 
 /* Price */
 .plan { padding: 14px var(--pad); border-radius: var(--radius); background: var(--slate); }
@@ -77,6 +91,7 @@ footer { padding: 0 var(--pad) 32px; font-size: 1rem; }
     section { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; margin-bottom: 88px; }
     .first { padding-top: 32px; }
     h2 { font-size: 2.25rem; }
+    .videos li { margin: 0; }
     .payoff { display: block; padding: 40px 0; }
     .payoff h2 { font-size: 3.25rem; }
 }
